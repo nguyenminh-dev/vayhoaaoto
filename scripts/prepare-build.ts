@@ -3,6 +3,7 @@ import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { googleStore, readApprovedSnapshot, type SnapshotStore } from './sync-content';
 import { optimizeSnapshotImages } from './optimize-images';
 import { fixtureStore } from './fixture-store';
+import { bundledStore } from './bundled-store';
 import { loadLocalSheet } from './sync-local-sheet';
 import type { Snapshot } from '../src/utils/content';
 
@@ -28,7 +29,8 @@ try {
       : {approved:unavailable,snapshot:unavailable,image:unavailable};
   } else {
     if(syncOnly) throw new Error('Sync-only is supported for the local Google Sheet preview');
-    store=fixture ? await fixtureStore() : await googleStore(process.env);
+    store=fixture ? await fixtureStore() : process.env.GOOGLE_SERVICE_ACCOUNT_JSON ? await googleStore(process.env) : bundledStore();
+    if (!fixture && !process.env.GOOGLE_SERVICE_ACCOUNT_JSON) console.log('Using approved Google Sheets export from content/snapshot.json');
     snapshot=await readApprovedSnapshot(store);
   }
   const hosts=(process.env.IMAGE_HOST_ALLOWLIST||'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);

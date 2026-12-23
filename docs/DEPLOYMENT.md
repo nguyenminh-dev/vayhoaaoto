@@ -24,3 +24,14 @@ npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
 Lệnh mặc định `npm run dev` đồng bộ trước khi mở Astro. `npm run build` dành cho snapshot đã duyệt ở Drive. Lệnh `build:fixture` chỉ phục vụ kiểm thử tự động.
+
+## Thư mục Drive đã tạo
+
+- Snapshot: `11T4EeAt6WDLmxrTHrLr_zDUmu2PW5CMF`
+- Ảnh: `1sXQ9ZrzZvc57O2AJ9RZZCgXBBf9mLZ--`
+
+Snapshot đầu tiên đã được tạo từ Sheet thật, gồm 45 sản phẩm và 7 outfit. Đã lưu file phiên bản và `approved.json` trong thư mục snapshot. Cần cấp quyền Viewer cho Google service account trên hai thư mục, rồi cấu hình JSON credentials trong Cloudflare Pages.
+
+## Build Cloudflare tạm thời không dùng service account
+
+`npm run build` đọc `content/snapshot.json` và kiểm tra `content/approved.json` khi chưa cấu hình `GOOGLE_SERVICE_ACCOUNT_JSON`. Hai file này là bản xuất dữ liệu đã duyệt từ Sheet chính thức, chứa thông tin catalog công khai. Sau khi sửa Sheet cần xuất lại hai file, commit và push để Cloudflare build bản mới. Khi cấu hình service account, build chuyển sang đọc snapshot Drive riêng tư. Ảnh Drive riêng tư yêu cầu service account.
