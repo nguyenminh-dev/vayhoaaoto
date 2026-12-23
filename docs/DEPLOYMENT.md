@@ -35,3 +35,7 @@ Snapshot đầu tiên đã được tạo từ Sheet thật, gồm 45 sản ph�
 ## Build Cloudflare tạm thời không dùng service account
 
 `npm run build` đọc `content/snapshot.json` và kiểm tra `content/approved.json` khi chưa cấu hình `GOOGLE_SERVICE_ACCOUNT_JSON`. Hai file này là bản xuất dữ liệu đã duyệt từ Sheet chính thức, chứa thông tin catalog công khai. Sau khi sửa Sheet cần xuất lại hai file, commit và push để Cloudflare build bản mới. Khi cấu hình service account, build chuyển sang đọc snapshot Drive riêng tư. Ảnh Drive riêng tư yêu cầu service account.
+
+## Cloudflare Workers Builds
+
+Dự án có thể chạy trên Worker `vayhoaaoto` hiện tại bằng Workers Static Assets. Kết nối GitHub, đặt build command `npm run build` và deploy command `npx wrangler deploy`. File `wrangler.jsonc` trỏ Wrangler tới thư mục `dist` của Astro. Không cần cài Astro Cloudflare adapter. Giữ custom domain trên Worker này.
