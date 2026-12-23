@@ -1,0 +1,7 @@
+---
+import {content} from '../data';
+import {socialUrl} from '../utils/social';
+const s=content.settings;
+const socials=[['TikTok',socialUrl(s.tiktok_url,'tiktok.com')],['Instagram',socialUrl(s.instagram_url,'instagram.com')],['Facebook',socialUrl(s.facebook_url,'facebook.com')]];
+---
+<footer><p>{s.footer_message}</p><p>{s.affiliate_disclosure}</p><p>© {s.brand_name}</p><nav class="footer-social" aria-label="Mạng xã hội">{socials.map(([name,url])=>url&&<a href={url} rel="noopener">{name}</a>)}</nav>{content.demo&&<p>Dữ liệu minh họa · chưa có liên kết mua hàng</p>}</footer>

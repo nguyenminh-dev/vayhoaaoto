@@ -1,0 +1,6 @@
+---
+import {content} from '../data';
+import ProductCard from './ProductCard.astro';
+const items=[...content.products,...content.looks].filter(i=>content.settings.featured_in_feed!==false||i.code!==content.settings.featured_code).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.publishedAt.localeCompare(a.publishedAt));
+---
+<div class="grid" id="grid">{items.map((item,index)=><ProductCard item={item} hidden={index>=Number(content.settings.initial_page_size||12)}/>)}</div><p class="empty" id="empty" hidden={items.length>0}>{items.length ? 'Không tìm thấy món đồ phù hợp.' : 'Chưa có sản phẩm được đăng.'}</p><button class="more" id="more" hidden={items.length<=Number(content.settings.initial_page_size||12)}>Xem thêm</button>

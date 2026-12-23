@@ -1,0 +1,8 @@
+---
+import {imageAttrs} from '../data/image-assets';
+import {X} from 'lucide-astro';
+import {content} from '../data';
+import {price} from '../utils/content';
+import AffiliateButton from './AffiliateButton.astro';
+---
+{content.looks.map(l=><dialog id={'sheet-'+l.code} aria-labelledby={'title-'+l.code}><header><h2 id={'title-'+l.code}>{l.name}</h2><button class="icon-button" data-close aria-label="Đóng"><X size={22}/></button></header><img {...imageAttrs(l.images[0])} sizes="480px" loading="lazy" alt={l.name}/><p>{l.description}</p>{l.productIds.map(id=>{const p=content.products.find(p=>p.id===id);return p&&<div class="look-row"><img {...imageAttrs(p.images[0],90,120)} sizes="90px" loading="lazy" alt={p.name}/><div><strong>{p.name}</strong><p>{price(p,Number(content.settings.price_max_age_days))}</p><AffiliateButton product={p} placement="look_sheet"/></div></div>})}</dialog>)}

@@ -1,0 +1,52 @@
+{
+  "name": "vayhoaaoto",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "npm run sync:local && astro dev",
+    "build": "node --env-file-if-exists=.env --import tsx/esm scripts/prepare-build.ts",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "lint": "eslint src scripts tests",
+    "test:e2e": "playwright test",
+    "build:fixture": "node --import tsx/esm scripts/prepare-build.ts --fixture",
+    "build:local": "node --env-file-if-exists=.env --import tsx/esm scripts/prepare-build.ts --sheet",
+    "sync:local": "node --env-file-if-exists=.env --import tsx/esm scripts/prepare-build.ts --sheet --sync-only"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nguyenminh-dev/vayhoaaoto.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/nguyenminh-dev/vayhoaaoto/issues"
+  },
+  "homepage": "https://github.com/nguyenminh-dev/vayhoaaoto#readme",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "eslint": "^10.17.0",
+    "google-auth-library": "^11.4.1",
+    "lucide-astro": "^0.556.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "xlsx": "^0.18.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+src/data/generated/
+public/images/generated/
+.cache/
+playwright-report/
+test-results/

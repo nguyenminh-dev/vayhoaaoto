@@ -1,0 +1,9 @@
+---
+import {imageAttrs} from '../data/image-assets';
+import {content} from '../data';
+import {price,searchText} from '../utils/content';
+import AffiliateButton from './AffiliateButton.astro';
+const s=content.settings;
+const item=(s.featured_type==='look'?content.looks:content.products).find(i=>i.code===s.featured_code);
+---
+{item&&<section class="featured" id="featured" data-search={searchText(item)}><h2>Outfit mới lên sóng</h2><div class="featured-photo"><img {...imageAttrs(item.images[0],800,600)} sizes="(min-width: 960px) 912px, 100vw" alt={item.name} fetchpriority="high"/>{item.tiktokVideoUrl&&s.featured_badge_enabled&&<span class="badge">MỚI LÊN VIDEO</span>}<div class="featured-caption"><div><strong>{item.name}</strong><small>{item.code} {price(item,Number(s.price_max_age_days))}</small></div>{'productIds' in item?<button class="cta" data-open={item.code}>Xem set đồ</button>:<AffiliateButton product={item} label="Mua ngay" placement="featured"/>}</div></div></section>}

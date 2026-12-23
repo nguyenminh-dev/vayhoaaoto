@@ -1,0 +1,4 @@
+---
+import {content} from '../data';
+---
+<nav class="chips" aria-label="Danh mục"><button data-category="latest" aria-pressed="true">Mới nhất</button><button data-category="all" aria-pressed="false">Tất cả</button>{content.categories.map(c=><button data-category={c.id} aria-pressed="false">{c.name}</button>)}</nav>

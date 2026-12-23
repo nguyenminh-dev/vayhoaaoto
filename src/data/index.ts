@@ -1,0 +1,12 @@
+import {snapshotSchema} from '../utils/content';
+const files=import.meta.glob('./generated/{snapshot,build-mode}.json',{eager:true,import:'default'});
+const fixture=import.meta.env.MODE==='fixture';
+const localSheet=import.meta.env.DEV || import.meta.env.MODE==='local-sheet';
+const snapshot=files['./generated/snapshot.json'];
+const marker=files['./generated/build-mode.json'] as {mode:string;version:string}|undefined;
+if((!snapshot || !marker)) throw new Error('Google Sheet snapshot missing. Run npm run build:local or npm run sync:local.');
+if(marker?.mode!==(fixture?'fixture':localSheet?'local-sheet':'production')) throw new Error('Google Sheet snapshot mode mismatch. Sync again.');
+export const content=snapshotSchema.parse(snapshot);
+if((content.demo || content.contentVersion!==marker?.version)) throw new Error('Snapshot mode or version mismatch');
+export const isNonPublic=fixture||localSheet;
+if(fixture) content.demo = true;

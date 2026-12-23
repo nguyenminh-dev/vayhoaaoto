@@ -1,0 +1,44 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/playfair-display/500-italic.css';
+import '../styles/global.css';
+import {content,isNonPublic} from '../data';
+import BrandHeader from '../components/BrandHeader.astro';
+import ProductSearch from '../components/ProductSearch.astro';
+import FeaturedOutfit from '../components/FeaturedOutfit.astro';
+import CategoryFilter from '../components/CategoryFilter.astro';
+import ProductSectionHeader from '../components/ProductSectionHeader.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import ProductBottomSheet from '../components/ProductBottomSheet.astro';
+import LookBottomSheet from '../components/LookBottomSheet.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html><html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><title>Váy Hoa Áo Tơ Studio</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><meta name="description" content="Tìm outfit và món đồ nàng vừa xem trên TikTok."/><meta name="robots" content={isNonPublic?'noindex,nofollow':'index,follow'}/>{Astro.site&&<link rel="canonical" href={Astro.site}/>}<meta property="og:title" content="Váy Hoa Áo Tơ Studio"/></head><body><main data-page-size={content.settings.initial_page_size||12}><BrandHeader/><ProductSearch/><FeaturedOutfit/><CategoryFilter/><ProductSectionHeader/><ProductGrid/><Footer/></main><ProductBottomSheet/><LookBottomSheet/></body></html>
+<script>
+import {normalize} from '../utils/catalog';
+const grid=document.querySelector<HTMLElement>('#grid')!;
+const cards=[...grid.querySelectorAll<HTMLElement>('.card')];
+const search=document.querySelector<HTMLInputElement>('#search')!;
+const clear=document.querySelector<HTMLButtonElement>('#clear')!;
+const sort=document.querySelector<HTMLSelectElement>('#sort')!;
+const more=document.querySelector<HTMLButtonElement>('#more')!;
+const empty=document.querySelector<HTMLElement>('#empty')!;
+const featured=document.querySelector<HTMLElement>('#featured');
+const size=Number(document.querySelector('main')?.dataset.pageSize)||12;
+let limit=size,category='latest';
+function render(){
+ const q=normalize(search.value);
+ const matches=cards.filter(c=>(category==='latest'||category==='all'||c.dataset.category===category)&&c.dataset.search?.includes(q));
+ matches.sort((a,b)=>{const ap=a.dataset.price,bp=b.dataset.price;if(sort.value!=='latest'){if(!ap||!bp)return Number(!ap)-Number(!bp);return (Number(ap)-Number(bp))*(sort.value==='asc'?1:-1)}return Number(b.dataset.pinned==='true')-Number(a.dataset.pinned==='true')||(b.dataset.date||'').localeCompare(a.dataset.date||'')});
+ cards.forEach(c=>c.hidden=true);matches.forEach((c,i)=>{grid.append(c);c.hidden=i>=limit});
+ more.hidden=matches.length<=limit;empty.hidden=matches.length>0;clear.hidden=!q;if(featured)featured.hidden=!!q&&!featured.dataset.search?.includes(q);
+}
+search.addEventListener('input',()=>{limit=size;render()});clear.addEventListener('click',()=>{search.value='';limit=size;render();search.focus()});
+document.querySelectorAll<HTMLButtonElement>('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category||'all';document.querySelectorAll('[data-category]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',String(x===b))});limit=size;render()}));
+const toggle=document.querySelector<HTMLButtonElement>('#sort-toggle')!;toggle.addEventListener('click',()=>{sort.hidden=!sort.hidden;toggle.setAttribute('aria-expanded',String(!sort.hidden));if(!sort.hidden)sort.focus()});sort.addEventListener('change',()=>{limit=size;render()});more.addEventListener('click',()=>{limit+=size;render()});
+document.addEventListener('click',e=>{const t=(e.target as Element).closest<HTMLElement>('[data-open],[data-close]');if(t?.dataset.open){document.getElementById('sheet-'+t.dataset.open)?.dispatchEvent(new Event('open-sheet'))}if(t?.hasAttribute('data-close'))t.closest('dialog')?.close()});
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('open-sheet',()=>d.showModal());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)d.close()}})});
+render();const params=new URLSearchParams(location.search);const code=params.get('product')||params.get('look');if(code){const c=cards.find(x=>x.dataset.code?.toLowerCase()===code.toLowerCase());if(c){limit=cards.length;render();c.scrollIntoView({block:'center'})}const sheet=[...document.querySelectorAll('dialog')].find(d=>d.id.toLowerCase()===('sheet-'+code).toLowerCase());sheet?.dispatchEvent(new Event('open-sheet'))}
+</script>

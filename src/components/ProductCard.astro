@@ -1,0 +1,10 @@
+---
+import {imageAttrs} from '../data/image-assets';
+import type {Item} from '../utils/content';
+import {price,searchText} from '../utils/content';
+import {content} from '../data';
+import AffiliateButton from './AffiliateButton.astro';
+const {item,hidden=false}=Astro.props as {item:Item,hidden?:boolean};
+const p=price(item,Number(content.settings.price_max_age_days));
+---
+<article hidden={hidden} class="card" data-code={item.code} data-category={'categoryId' in item?item.categoryId:'set'} data-search={searchText(item)} data-price={p&&'referencePrice' in item?item.referencePrice:''} data-date={item.publishedAt} data-pinned={String(item.pinned)}><button class="photo" data-open={item.code} aria-label={'Xem '+item.name}><img {...imageAttrs(item.images[0])} sizes="(min-width: 900px) 213px, (min-width: 640px) 30vw, 48vw" loading="lazy" alt={item.name}/><span class="code">{item.code}</span></button><button class="name" data-open={item.code}>{item.name}</button><p class="note">{item.stylingNote}</p><p class="price">{p||('productIds' in item?'':'Xem giá trên sàn')}</p>{'productIds' in item?<button class="cta" data-open={item.code}>Xem set đồ</button>:<AffiliateButton product={item}/>}</article>

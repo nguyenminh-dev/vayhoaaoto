@@ -1,0 +1,7 @@
+---
+import {ArrowUpRight} from 'lucide-astro';
+import type {Product} from '../utils/content';
+import {primary} from '../utils/content';
+const {product,placement='product_grid',label,link=primary(product)}=Astro.props as {product:Product,placement?:string,label?:string,link?:Product['affiliateLinks'][number]};
+---
+{link?<a class="cta" href={link.url} rel="sponsored noopener" data-affiliate data-code={product.code} data-id={product.id} data-marketplace={link.platform} data-placement={placement}>{label??(link.platform==='shopee'?'Mua trên Shopee':'Mua trên TikTok Shop')}<ArrowUpRight size={14}/></a>:product.tiktokVideoUrl?<a class="cta" href={product.tiktokVideoUrl} rel="noopener">Xem video TikTok<ArrowUpRight size={14}/></a>:<button class="cta" disabled>Chưa có liên kết<ArrowUpRight size={14}/></button>}

@@ -1,0 +1,8 @@
+---
+import {imageAttrs} from '../data/image-assets';
+import {X} from 'lucide-astro';
+import {content} from '../data';
+import {price} from '../utils/content';
+import AffiliateButton from './AffiliateButton.astro';
+---
+{content.products.map(p=><dialog id={'sheet-'+p.code} aria-labelledby={'title-'+p.code}><header><h2 id={'title-'+p.code}>{p.name}</h2><button class="icon-button" data-close aria-label="Đóng"><X size={22}/></button></header><div class="gallery">{(p.images.length?p.images:[undefined]).map(i=><img {...imageAttrs(i)} sizes="480px" loading="lazy" alt={p.name}/>)}</div><p>{p.code} · {p.stylingNote}</p><p class="price">{price(p,Number(content.settings.price_max_age_days))||'Xem giá trên sàn'}</p><p>{p.description}</p>{p.tiktokVideoUrl&&<a href={p.tiktokVideoUrl}>Xem video TikTok</a>}{p.affiliateLinks.length?p.affiliateLinks.map(link=><AffiliateButton product={p} link={link} placement="product_sheet"/>):<AffiliateButton product={p}/>}</dialog>)}

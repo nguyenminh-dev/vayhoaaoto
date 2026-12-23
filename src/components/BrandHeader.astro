@@ -1,0 +1,9 @@
+---
+import {Music2} from 'lucide-astro';
+import {content} from '../data';
+import {imageAttrs} from '../data/image-assets';
+import {socialUrl} from '../utils/social';
+const s=content.settings;
+const tiktok=socialUrl(s.tiktok_url,'tiktok.com');
+---
+<header class="brand"><img {...imageAttrs(String(s.avatar_image||'/images/brand.svg'),52,52)} sizes="52px" alt="Váy Hoa Áo Tơ"/><div><h1>{s.brand_display_name}</h1><p>{s.tagline}</p></div>{tiktok&&<a class="icon-button" href={tiktok} aria-label="TikTok" rel="noopener"><Music2 size={20}/></a>}</header>
